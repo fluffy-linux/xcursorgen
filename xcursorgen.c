@@ -30,6 +30,7 @@
 #include <ctype.h>
 #include <errno.h>
 
+#include <X11/Xfuncproto.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
 #include <X11/Xcursor/Xcursor.h>
@@ -149,7 +150,8 @@ read_config_file(const char *config, struct flist **list)
 #define div_255(x) (((x) + 0x80 + (((x) + 0x80) >> 8)) >> 8)
 
 static void
-premultiply_data(png_structp png, png_row_infop row_info, png_bytep data)
+premultiply_data(png_structp png _X_UNUSED, png_row_infop row_info,
+                 png_bytep data)
 {
     png_size_t i;
 

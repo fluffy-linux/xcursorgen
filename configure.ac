@@ -20,7 +20,7 @@ XORG_MACROS_VERSION(1.8)
 XORG_DEFAULT_OPTIONS
 
 # Checks for pkg-config packages
-PKG_CHECK_MODULES(XCURSORGEN, x11 xcursor libpng >= 1.2.0)
+PKG_CHECK_MODULES(XCURSORGEN, [x11 xcursor libpng >= 1.2.0 xproto >= 7.0.22])
 
 AC_CHECK_FUNCS([asprintf])
 
