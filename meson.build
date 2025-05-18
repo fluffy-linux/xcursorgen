@@ -25,7 +25,7 @@
 project(
   'xcursorgen',
   'c',
-  version: '1.0.8',
+  version: '1.0.9',
   license: 'HPND-sell-variant',
   license_files: 'COPYING',
   meson_version: '>= 1.1.0',
