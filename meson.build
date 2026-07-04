@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# Copyright (c) 2025, Oracle and/or its affiliates.
+# Copyright (c) 2025, 2026, Oracle and/or its affiliates.
 #
 # Permission is hereby granted, free of charge, to any person obtaining a
 # copy of this software and associated documentation files (the "Software"),
@@ -58,7 +58,13 @@ dep_libxcursor = dependency('xcursor', required: true)
 dep_libpng     = dependency('libpng', required: true, version: '>= 1.2.0')
 dep_xproto     = dependency('xproto', required: true, version: '>= 7.0.22')
 
-conf.set('HAVE_ASPRINTF', cc.has_function('asprintf') ? '1' : false)
+# Checks for library functions.
+func_prefix = [
+  '#define ' + system_extensions + ' 1',
+  '#include <stdio.h>',
+]
+conf.set('HAVE_ASPRINTF',
+  cc.has_function('asprintf', prefix: func_prefix) ? '1' : false)
 
 config_h = configure_file(output: 'config.h', configuration: conf)
 add_project_arguments('-DHAVE_CONFIG_H', language: ['c'])
